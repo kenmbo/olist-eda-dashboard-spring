@@ -112,20 +112,20 @@ Goal: create a minimal Java 26 application that builds, tests, starts, and can r
 
 ### Tasks
 
-- [ ] Scaffold a Maven Spring Boot 4.1.x project using Java 26.
-- [ ] Use `com.olist.dashboard` as the base package unless the user specifies another package before scaffolding.
-- [ ] Set the Maven artifact name to `olist-eda-dashboard-spring`.
-- [ ] Add and commit Maven Wrapper files compatible with Maven 3.9.16.
-- [ ] Add Spring MVC, Spring JDBC, Jackson, SQLite JDBC, and Spring test dependencies.
-- [ ] Pin the SQLite JDBC driver version explicitly if it is not managed by Spring Boot.
-- [ ] Establish packages for `config`, `controller`, `service`, `repository`, and `dto` or `response`.
-- [ ] Add `application.yml` with environment-backed database and CORS configuration.
-- [ ] Support a configurable database path such as `OLIST_DB_PATH`; do not depend on the process working directory.
-- [ ] Support comma-separated `CORS_ORIGINS` with the same empty-value behavior documented for FastAPI unless an intentional difference is approved.
-- [ ] Add a local/parity profile that can use the source database through an environment variable without hardcoding it as the production default.
-- [ ] Add a context-load test.
-- [ ] Add a database smoke test that performs a read-only query such as `SELECT 1` and verifies Java 26/SQLite JDBC compatibility.
-- [ ] Add `.gitignore` rules for Maven output, IDE state, local environment files, generated parity artifacts, and copied database files.
+- [x] Scaffold a Maven Spring Boot 4.1.x project using Java 26.
+- [x] Use `com.olist.dashboard` as the base package unless the user specifies another package before scaffolding.
+- [x] Set the Maven artifact name to `olist-eda-dashboard-spring`.
+- [x] Add and commit Maven Wrapper files compatible with Maven 3.9.16.
+- [x] Add Spring MVC, Spring JDBC, Jackson, SQLite JDBC, and Spring test dependencies.
+- [x] Pin the SQLite JDBC driver version explicitly if it is not managed by Spring Boot.
+- [x] Establish packages for `config`, `controller`, `service`, `repository`, and `dto` or `response`.
+- [x] Add `application.yml` with environment-backed database and CORS configuration.
+- [x] Support a configurable database path such as `OLIST_DB_PATH`; do not depend on the process working directory.
+- [x] Support comma-separated `CORS_ORIGINS` with the same empty-value behavior documented for FastAPI unless an intentional difference is approved.
+- [x] Add a local/parity profile that can use the source database through an environment variable without hardcoding it as the production default.
+- [x] Add a context-load test.
+- [x] Add a database smoke test that performs a read-only query such as `SELECT 1` and verifies Java 26/SQLite JDBC compatibility.
+- [x] Add `.gitignore` rules for Maven output, IDE state, local environment files, generated parity artifacts, and copied database files.
 
 ### Testing Steps
 
@@ -136,11 +136,11 @@ Goal: create a minimal Java 26 application that builds, tests, starts, and can r
 
 ### Acceptance Criteria
 
-- [ ] `./mvnw test` passes under Java 26.
-- [ ] The application starts with an explicit database path.
-- [ ] A missing or unreadable database produces a clear startup or request error and never creates a silent empty replacement.
-- [ ] No production code depends on an absolute developer-machine path.
-- [ ] No API migration endpoints have been prematurely implemented.
+- [x] `./mvnw test` passes under Java 26.
+- [x] The application starts with an explicit database path.
+- [x] A missing or unreadable database produces a clear startup or request error and never creates a silent empty replacement.
+- [x] No production code depends on an absolute developer-machine path.
+- [x] No API migration endpoints have been prematurely implemented.
 
 ## Milestone 2 — Build Shared Data Access And API Foundations
 
