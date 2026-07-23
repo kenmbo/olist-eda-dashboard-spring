@@ -76,19 +76,19 @@ Goal: establish a reproducible source reference before writing the Spring implem
 
 ### Tasks
 
-- [ ] Record the source repository commit hash in `docs/migration-baseline.md`.
-- [ ] Record the SQLite database filename, size, and SHA-256 hash in `docs/migration-baseline.md` without copying the database into the Java repository.
-- [ ] Confirm the FastAPI backend starts from the source repository against the canonical database.
-- [ ] Run every in-scope FastAPI endpoint and record whether it succeeds.
-- [ ] Create `docs/api-contracts.md` with each in-scope endpoint's path, status, content type, JSON keys, orientation, ordering, date representation, null behavior, and important numeric behavior.
-- [ ] Capture compact representative JSON fixtures under `src/test/resources/contracts/fastapi/`; avoid committing full-dataset responses when they are excessively large.
-- [ ] Record full-response counts, array lengths, matrix dimensions, and other invariants for large endpoints.
-- [ ] Record the observed Sunday-first weekday behavior of `/api/orders/hourly`.
-- [ ] Record the exact serialized `year_month` representation returned by `/api/sales/monthly`.
-- [ ] Record category and month ordering for `/api/categories/monthly-sales`.
-- [ ] Confirm the filtered `/api/categories/weights` handler is the migration contract and capture its top-five category order and filtered array lengths.
-- [ ] Record the source's successful-response floating-point values at enough precision to define comparison tolerances.
-- [ ] Mark the five deferred endpoints in `docs/api-contracts.md` and do not treat their absence from Spring as a parity failure.
+- [x] Record the source repository commit hash in `docs/migration-baseline.md`.
+- [x] Record the SQLite database filename, size, and SHA-256 hash in `docs/migration-baseline.md` without copying the database into the Java repository.
+- [x] Confirm the FastAPI backend starts from the source repository against the canonical database.
+- [x] Run every in-scope FastAPI endpoint and record whether it succeeds.
+- [x] Create `docs/api-contracts.md` with each in-scope endpoint's path, status, content type, JSON keys, orientation, ordering, date representation, null behavior, and important numeric behavior.
+- [x] Capture compact representative JSON fixtures under `src/test/resources/contracts/fastapi/`; avoid committing full-dataset responses when they are excessively large.
+- [x] Record full-response counts, array lengths, matrix dimensions, and other invariants for large endpoints.
+- [x] Record the observed Sunday-first weekday behavior of `/api/orders/hourly`.
+- [x] Record the exact serialized `year_month` representation returned by `/api/sales/monthly`.
+- [x] Record category and month ordering for `/api/categories/monthly-sales`.
+- [x] Confirm the filtered `/api/categories/weights` handler is the migration contract and capture its top-five category order and filtered array lengths.
+- [x] Record the source's successful-response floating-point values at enough precision to define comparison tolerances.
+- [x] Mark the five deferred endpoints in `docs/api-contracts.md` and do not treat their absence from Spring as a parity failure.
 
 ### Testing Steps
 
@@ -100,11 +100,11 @@ Goal: establish a reproducible source reference before writing the Spring implem
 
 ### Acceptance Criteria
 
-- [ ] The source commit and database hash are recorded.
-- [ ] All 17 in-scope endpoints have an explicit successful-response contract or a documented source blocker.
-- [ ] Large-response invariants and representative fixtures are available without committing the full Olist database.
-- [ ] Date, ordering, label, null, and numeric comparison rules are documented.
-- [ ] Deferred endpoints are clearly excluded from main-migration parity checks.
+- [x] The source commit and database hash are recorded.
+- [x] All 17 in-scope endpoints have an explicit successful-response contract or a documented source blocker.
+- [x] Large-response invariants and representative fixtures are available without committing the full Olist database.
+- [x] Date, ordering, label, null, and numeric comparison rules are documented.
+- [x] Deferred endpoints are clearly excluded from main-migration parity checks.
 
 ## Milestone 1 — Scaffold The Spring Boot Application
 
@@ -188,6 +188,7 @@ Goal: migrate endpoints that primarily execute SQL and return column-oriented da
 - [ ] Port `GET /api/categories/sales` with `category` and `sales` arrays, including the `Other categories` row.
 - [ ] Port `GET /api/sellers/performance` with `seller_id`, `avg_review_score`, `total_sales`, and `num_orders` arrays.
 - [ ] Port `GET /api/sellers/distribution` with `bucket` and `seller_count` arrays.
+- [ ] Before porting `/api/sellers/distribution`, resolve the documented source discrepancy: FastAPI's successful response uses `bucket`, while the current frontend reads `buckets`. Do not select a changed contract without approval.
 - [ ] Port `GET /api/shipping/stages-by-city` with the exact source city and delivery-stage arrays and ordering.
 - [ ] Port `GET /api/customers/clv-map`, preserving the exact `avg_CLV` property capitalization and geographic arrays.
 - [ ] For each endpoint, add its SQL resource, row mapping, repository method, service method, controller method, and response record.
