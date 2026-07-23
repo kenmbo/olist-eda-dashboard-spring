@@ -188,7 +188,7 @@ Goal: migrate endpoints that primarily execute SQL and return column-oriented da
 - [ ] Port `GET /api/categories/sales` with `category` and `sales` arrays, including the `Other categories` row.
 - [ ] Port `GET /api/sellers/performance` with `seller_id`, `avg_review_score`, `total_sales`, and `num_orders` arrays.
 - [ ] Port `GET /api/sellers/distribution` with `bucket` and `seller_count` arrays.
-- [ ] Before porting `/api/sellers/distribution`, resolve the documented source discrepancy: FastAPI's successful response uses `bucket`, while the current frontend reads `buckets`. Do not select a changed contract without approval.
+- [x] Resolve the documented source discrepancy before porting `/api/sellers/distribution`: preserve FastAPI's successful singular `bucket` contract; do not change it to the frontend's current `buckets` spelling without separate approval (decision recorded 2026-07-22).
 - [ ] Port `GET /api/shipping/stages-by-city` with the exact source city and delivery-stage arrays and ordering.
 - [ ] Port `GET /api/customers/clv-map`, preserving the exact `avg_CLV` property capitalization and geographic arrays.
 - [ ] For each endpoint, add its SQL resource, row mapping, repository method, service method, controller method, and response record.

@@ -173,8 +173,10 @@ The following byte counts and SHA-256 values are for full successful FastAPI bod
 
 Their absence from Spring during the main migration is not a parity failure. No fixture or successful-response target was created for them.
 
-## Documented source discrepancy requiring a later decision
+## Resolved source/frontend discrepancy
 
 The live FastAPI contract for `/api/sellers/distribution` is `{ "bucket": [...], "seller_count": [...] }`, while the read-only source frontend declares and reads `data.buckets` (plural) in `frontend/src/types/api.ts` and `frontend/src/features/sellers/SellerDistributionChart.tsx`. The frontend receives raw JSON without runtime validation, so the chart falls back to implicit Plotly x positions rather than the intended bucket labels.
 
-This baseline does not silently choose a replacement behavior: it freezes the actual successful FastAPI response as singular `bucket`. Resolve whether a later API change is approved before porting that endpoint; no Spring behavior has been selected here.
+Decision recorded 2026-07-22: preserve the successful FastAPI contract as singular `bucket` in Spring. Do not rename it to `buckets` or make a coordinated frontend/API change as part of this migration without separate approval.
+
+The current frontend mismatch remains a source-side defect to document, not a reason to alter the frozen API contract.
