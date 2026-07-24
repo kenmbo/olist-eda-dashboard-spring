@@ -148,19 +148,19 @@ Goal: establish reusable infrastructure before porting feature endpoints.
 
 ### Tasks
 
-- [ ] Configure the SQLite `DataSource` and `NamedParameterJdbcTemplate`.
-- [ ] Decide and document whether the production connection should be explicitly read-only and whether the pool size needs a SQLite-specific limit.
-- [ ] Add a consistent mechanism for loading SQL from `src/main/resources/sql/`.
-- [ ] Define conventions for SQL filenames, row records, row mappers, repositories, services, controllers, and response records.
-- [ ] Add a repository integration-test fixture with the smallest practical SQLite schema and data needed for deterministic tests.
-- [ ] Ensure tests never write to the source Olist database.
-- [ ] Add response types for column-oriented, split/matrix, record-oriented, and chart-specific JSON shapes.
-- [ ] Configure Jackson deliberately for date values, property names, numeric values, and null serialization.
-- [ ] Add centralized exception handling that returns an appropriate non-2xx response without exposing raw internal exception text.
-- [ ] Document the intentional error-response difference from FastAPI handlers that currently return `{"error": ...}` with HTTP 200.
-- [ ] Add controller-test helpers for exact JSON keys and array dimensions.
-- [ ] Define a documented floating-point comparison policy for parity tests.
-- [ ] Design a repeatable parity harness that can compare FastAPI and Spring responses semantically using configurable base URLs.
+- [x] Configure the SQLite `DataSource` and `NamedParameterJdbcTemplate`.
+- [x] Decide and document whether the production connection should be explicitly read-only and whether the pool size needs a SQLite-specific limit.
+- [x] Add a consistent mechanism for loading SQL from `src/main/resources/sql/`.
+- [x] Define conventions for SQL filenames, row records, row mappers, repositories, services, controllers, and response records.
+- [x] Add a repository integration-test fixture with the smallest practical SQLite schema and data needed for deterministic tests.
+- [x] Ensure tests never write to the source Olist database.
+- [x] Add response types for column-oriented, split/matrix, record-oriented, and chart-specific JSON shapes.
+- [x] Configure Jackson deliberately for date values, property names, numeric values, and null serialization.
+- [x] Add centralized exception handling that returns an appropriate non-2xx response without exposing raw internal exception text.
+- [x] Document the intentional error-response difference from FastAPI handlers that currently return `{"error": ...}` with HTTP 200.
+- [x] Add controller-test helpers for exact JSON keys and array dimensions.
+- [x] Define a documented floating-point comparison policy for parity tests.
+- [x] Design a repeatable parity harness that can compare FastAPI and Spring responses semantically using configurable base URLs.
 
 ### Testing Steps
 
@@ -171,11 +171,11 @@ Goal: establish reusable infrastructure before porting feature endpoints.
 
 ### Acceptance Criteria
 
-- [ ] SQL resources can be loaded consistently in production and tests.
-- [ ] Repository tests use an isolated writable test fixture, never the source database.
-- [ ] Shared response structures serialize to the documented JSON shapes.
-- [ ] Error handling and floating-point comparison policies are documented.
-- [ ] `./mvnw test` passes.
+- [x] SQL resources can be loaded consistently in production and tests.
+- [x] Repository tests use an isolated writable test fixture, never the source database.
+- [x] Shared response structures serialize to the documented JSON shapes.
+- [x] Error handling and floating-point comparison policies are documented.
+- [x] `./mvnw test` passes.
 
 ## Milestone 3 — Port Direct SQL Endpoints
 
