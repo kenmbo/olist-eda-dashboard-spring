@@ -246,49 +246,57 @@ Goal: reproduce pandas pivots, matrices, date shaping, and outlier filters in te
 
 ### 5A — Hourly Orders Matrix
 
-- [ ] Port `GET /api/orders/hourly`.
-- [ ] Preserve the split response with `index`, `columns`, and `data`.
-- [ ] Preserve 24 hour columns and the observed source column types.
-- [ ] Preserve the source weekday order, including SQLite Sunday value `0` behavior.
-- [ ] Add matrix dimension, zero-count, weekday-order, and JSON contract tests.
+- [x] Port `GET /api/orders/hourly`.
+- [x] Preserve the split response with `index`, `columns`, and `data`.
+- [x] Preserve 24 hour columns and the observed source column types.
+- [x] Preserve the source weekday order, including SQLite Sunday value `0` behavior.
+- [x] Add matrix dimension, zero-count, weekday-order, and JSON contract tests.
 
 ### 5B — Monthly Sales
 
-- [ ] Port `GET /api/sales/monthly` for the five fixed translated categories.
-- [ ] Preserve the exact baseline `year_month` serialization rather than choosing a cleaner format during migration.
-- [ ] Preserve category property names, null values, and month ordering.
-- [ ] Add date serialization and missing-category-value tests.
+> **Source null behavior (2026-07-26):** The canonical response has no null
+> category aggregates. With a synthetic missing category aggregate, pandas leaves SQL `NULL` as
+> `NaN` in `to_dict(orient="list")` and FastAPI/Starlette returns HTTP 500 because JSON cannot
+> serialize that non-finite value; it does not return JSON `null`. The task wording below asks to
+> preserve null values, so Spring preserves the source's non-successful behavior rather than
+> introducing a successful-`null` divergence. Its body follows the already documented sanitized
+> error-response policy. Evidence is recorded in `docs/milestone-5-parity.md`.
+
+- [x] Port `GET /api/sales/monthly` for the five fixed translated categories.
+- [x] Preserve the exact baseline `year_month` serialization rather than choosing a cleaner format during migration.
+- [x] Preserve category property names, null values, and month ordering.
+- [x] Add date serialization and missing-category-value tests.
 
 ### 5C — Monthly Category Sales Pivot
 
-- [ ] Port `GET /api/categories/monthly-sales`.
-- [ ] Determine the top five raw categories by total delivered sales.
-- [ ] Build the split response with months as `index`, categories as `columns`, and sales as `data`.
-- [ ] Preserve observed category and month ordering.
-- [ ] Fill missing category/month cells with numeric zero.
-- [ ] Add tests for top-five selection, ties, missing cells, ordering, and matrix dimensions.
+- [x] Port `GET /api/categories/monthly-sales`.
+- [x] Determine the top five raw categories by total delivered sales.
+- [x] Build the split response with months as `index`, categories as `columns`, and sales as `data`.
+- [x] Preserve observed category and month ordering.
+- [x] Fill missing category/month cells with numeric zero.
+- [x] Add tests for top-five selection, ties, missing cells, ordering, and matrix dimensions.
 
 ### 5D — Seller Shipping IQR Filter
 
-- [ ] Port `GET /api/sellers/shipping-times`.
-- [ ] Preserve seller volume buckets from the source SQL.
-- [ ] Calculate Q1, Q3, and IQR independently per bucket.
-- [ ] Reproduce pandas' default quantile interpolation behavior.
-- [ ] Retain values within the inclusive interval `Q1 - 1.5 * IQR` through `Q3 + 1.5 * IQR`.
-- [ ] Preserve source row/group ordering as defined by the baseline contract.
-- [ ] Add tests for each bucket, small groups, repeated values, exact boundaries, and upper/lower outliers.
+- [x] Port `GET /api/sellers/shipping-times`.
+- [x] Preserve seller volume buckets from the source SQL.
+- [x] Calculate Q1, Q3, and IQR independently per bucket.
+- [x] Reproduce pandas' default quantile interpolation behavior.
+- [x] Retain values within the inclusive interval `Q1 - 1.5 * IQR` through `Q3 + 1.5 * IQR`.
+- [x] Preserve source row/group ordering as defined by the baseline contract.
+- [x] Add tests for each bucket, small groups, repeated values, exact boundaries, and upper/lower outliers.
 
 ### 5E — Filtered Category Weights
 
-- [ ] Port `GET /api/categories/weights` using the filtered Python implementation selected by the user.
-- [ ] Query non-null raw product category names and weights with the source join behavior.
-- [ ] Select the five categories with the greatest occurrence counts.
-- [ ] Preserve repeated weight observations produced by `order_items`.
-- [ ] Compute the mean and sample standard deviation (`ddof=1`) independently per category.
-- [ ] Retain values within the inclusive interval `mean - 0.8 * stddev` through `mean + 0.8 * stddev`.
-- [ ] Retain a one-value group when sample standard deviation cannot be computed, matching effective pandas behavior.
-- [ ] Preserve the baseline category key order and resolve ties according to observed FastAPI output.
-- [ ] Add tests for top-five selection, ties, repeated values, one-value groups, exact boundaries, and outliers on both sides.
+- [x] Port `GET /api/categories/weights` using the filtered Python implementation selected by the user.
+- [x] Query non-null raw product category names and weights with the source join behavior.
+- [x] Select the five categories with the greatest occurrence counts.
+- [x] Preserve repeated weight observations produced by `order_items`.
+- [x] Compute the mean and sample standard deviation (`ddof=1`) independently per category.
+- [x] Retain values within the inclusive interval `mean - 0.8 * stddev` through `mean + 0.8 * stddev`.
+- [x] Retain a one-value group when sample standard deviation cannot be computed, matching effective pandas behavior.
+- [x] Preserve the baseline category key order and resolve ties according to observed FastAPI output.
+- [x] Add tests for top-five selection, ties, repeated values, one-value groups, exact boundaries, and outliers on both sides.
 
 ### Testing Steps
 
@@ -300,12 +308,12 @@ Goal: reproduce pandas pivots, matrices, date shaping, and outlier filters in te
 
 ### Acceptance Criteria
 
-- [ ] All five endpoints reproduce their baseline JSON shape and ordering.
-- [ ] Matrix and pivot dimensions match exactly.
-- [ ] Date serialization matches the captured FastAPI behavior.
-- [ ] IQR and category-weight retained sets match FastAPI for the full dataset.
-- [ ] Transformation, repository, controller, and parity tests pass.
-- [ ] `./mvnw test` passes.
+- [x] All five endpoints reproduce their baseline JSON shape and ordering.
+- [x] Matrix and pivot dimensions match exactly.
+- [x] Date serialization matches the captured FastAPI behavior.
+- [x] IQR and category-weight retained sets match FastAPI for the full dataset.
+- [x] Transformation, repository, controller, and parity tests pass.
+- [x] `./mvnw test` passes.
 
 ## Milestone 6 — Full Verification, Packaging, And Cutover Readiness
 
