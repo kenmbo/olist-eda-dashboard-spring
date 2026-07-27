@@ -321,17 +321,23 @@ Goal: prove that the Spring backend can replace FastAPI for the agreed main scop
 
 ### Tasks
 
-- [ ] Run all 17 in-scope endpoints in FastAPI and Spring against the same database.
-- [ ] Run the complete semantic parity suite and store a concise report under `docs/`.
-- [ ] Verify CORS with an allowed frontend origin and with an unconfigured origin.
+- [x] Run all 17 in-scope endpoints in FastAPI and Spring against the same database.
+- [x] Run the complete semantic parity suite and store a concise report under `docs/`.
+- [x] Verify CORS with an allowed frontend origin and with an unconfigured origin.
 - [ ] Smoke-test every affected Plotly chart against Spring without redesigning the frontend.
-- [ ] Confirm deferred endpoints are documented and are not represented as completed Spring features.
-- [ ] Add a production-ready executable JAR build.
-- [ ] Add a container build that uses an externally supplied database path; do not bake the local database or download it during image construction without approval.
-- [ ] Add a target-repository `README.md` covering prerequisites, configuration, local startup, tests, parity checks, JAR execution, and container execution.
-- [ ] Document all approved differences from the Python backend.
-- [ ] Verify secrets, databases, local fixtures, and generated comparison output are not accidentally tracked.
-- [ ] Keep the Python backend available until the user approves final cutover.
+- [x] Confirm deferred endpoints are documented and are not represented as completed Spring features.
+- [x] Add a production-ready executable JAR build.
+- [x] Add a container build that uses an externally supplied database path; do not bake the local database or download it during image construction without approval.
+- [x] Add a target-repository `README.md` covering prerequisites, configuration, local startup, tests, parity checks, JAR execution, and container execution.
+- [x] Document all approved differences from the Python backend.
+- [x] Verify secrets, databases, local fixtures, and generated comparison output are not accidentally tracked.
+- [x] Keep the Python backend available until the user approves final cutover.
+
+> **Remaining verification gates (2026-07-26):** The Dockerfile and frontend smoke procedure are
+> complete, but this environment has neither an OCI runtime nor Node.js/npm/frontend dependencies.
+> Therefore the browser smoke-test task and the JAR/container combined acceptance criterion remain
+> unchecked. Final user review and approval also remain required. See
+> `docs/milestone-6-cutover-readiness.md`.
 
 ### Testing Steps
 
@@ -343,13 +349,13 @@ Goal: prove that the Spring backend can replace FastAPI for the agreed main scop
 
 ### Final Acceptance Criteria
 
-- [ ] All 17 in-scope endpoints pass their milestone tests.
-- [ ] Full-database responses match the documented contracts and numeric tolerances.
+- [x] All 17 in-scope endpoints pass their milestone tests.
+- [x] Full-database responses match the documented contracts and numeric tolerances.
 - [ ] The existing frontend can consume the Spring responses without response-shape changes.
-- [ ] CORS works through externalized configuration.
+- [x] CORS works through externalized configuration.
 - [ ] The JAR and container start reliably with an explicitly configured SQLite file.
-- [ ] No source Python or frontend files were changed as part of the migration.
-- [ ] Deferred work is accurately listed under Future Goals.
+- [x] No source Python or frontend files were changed as part of the migration.
+- [x] Deferred work is accurately listed under Future Goals.
 - [ ] The user has reviewed the parity report and approved cutover readiness.
 
 ## Non-Goals And Restraints
